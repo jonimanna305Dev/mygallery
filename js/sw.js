@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pixelvault-pwa-v7';
+const CACHE_NAME = 'mygallery-v0.1.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
