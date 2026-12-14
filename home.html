@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Modern Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">NOVA<span class="text-primary">WEB</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+          <li class="nav-item d-none" id="navGalleryLink"><a class="nav-link text-warning" href="#member-gallery">Member Gallery</a></li>
+        </ul>
+
+        <!-- Before Login Buttons -->
+        <div class="d-flex gap-2" id="authButtons">
+          <a href="login.html" class="btn btn-outline-light btn-sm px-3">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm px-3">Register</a>
+        </div>
+
+        <!-- After Login User Info + Countdown -->
+        <div class="d-none align-items-center gap-2 text-white" id="userMenu">
+          <span class="badge bg-primary" id="welcomeUser">Welcome!</span>
+          <span class="badge bg-warning text-dark fw-semibold" id="sessionTimerBadge">Time Left: 00:00</span>
+          <button class="btn btn-danger btn-sm" onclick="logout('manual')">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="bg-dark text-white py-5">
+    <div class="container py-5 text-center">
+      <h1 class="display-4 fw-bold animate__animated animate__fadeInDown">Build Your Digital Future</h1>
+      <p class="lead text-secondary col-lg-7 mx-auto mt-3 animate__animated animate__fadeInUp">
+        Choose a package with its session limit (30s or 1m). When your time runs out, you will be automatically logged out.
+      </p>
+      <div id="autoLogoutNotice" class="alert alert-warning col-lg-6 mx-auto mt-3 d-none" role="alert"></div>
+      <div class="mt-4 animate__animated animate__fadeInUp animate__delay-1s" id="heroCta">
+        <a href="register.html" class="btn btn-primary btn-lg px-4 me-2">Get Started</a>
+        <a href="#packages" class="btn btn-outline-light btn-lg px-4">View Packages</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PACKAGES SECTION -->
+  <section id="packages" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Our Packages</h2>
+        <p class="text-muted">Select a package to register or buy/switch your active session limit</p>
+      </div>
+      <div class="row g-4">
+        <!-- Starter Pack: 30s -->
+        <div class="col-md-4 animate__animated animate__fadeInUp">
+          <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title text-muted text-uppercase">Starter Pack</h5>
+              <h2 class="display-5 fw-bold my-3">$19<small class="fs-6 text-muted">/mo</small></h2>
+              <ul class="list-unstyled my-4 text-muted">
+                <li class="mb-2">5 Projects Included</li>
+                <li class="mb-2">10 GB Cloud Storage</li>
+                <li class="mb-2">Priority 24/7 Support</li>
+                <li class="mb-2 fw-semibold text-dark">limit : 30s</li>
+              </ul>
+              <a href="register.html?plan=Starter%20Pack&limit=30"
+                 class="btn btn-outline-primary w-100 mt-auto package-btn"
+                 data-plan="Starter Pack"
+                 data-limit="30">Choose Starter</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro Pack: 1m -->
+        <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+          <div class="card h-100 border-primary border-2 shadow text-center p-4">
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-primary mb-2 mx-auto">Most Popular</span>
+              <h5 class="card-title text-primary text-uppercase">Pro Pack</h5>
+              <h2 class="display-5 fw-bold my-3">$49<small class="fs-6 text-muted">/mo</small></h2>
+              <ul class="list-unstyled my-4 text-muted">
+                <li class="mb-2">Unlimited Projects</li>
+                <li class="mb-2">100 GB Cloud Storage</li>
+                <li class="mb-2">Priority 24/7 Support</li>
+                <li class="mb-2 fw-semibold text-dark">limit : 1m</li>
+              </ul>
+              <a href="register.html?plan=Pro%20Pack&limit=60"
+                 class="btn btn-primary w-100 mt-auto package-btn"
+                 data-plan="Pro Pack"
+                 data-limit="60">Choose Pro</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enterprise Pack: 1m -->
+        <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+          <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title text-muted text-uppercase">Enterprise Pack</h5>
+              <h2 class="display-5 fw-bold my-3">$99<small class="fs-6 text-muted">/mo</small></h2>
+              <ul class="list-unstyled my-4 text-muted">
+                <li class="mb-2">Custom Infrastructure</li>
+                <li class="mb-2">1 TB Cloud Storage</li>
+                <li class="mb-2">Priority 24/7 Support</li>
+                <li class="mb-2 fw-semibold text-dark">limit : 1m</li>
+                <li class="mb-2">Dedicated Account Manager</li>
+              </ul>
+              <a href="register.html?plan=Enterprise%20Pack&limit=60"
+                 class="btn btn-outline-primary w-100 mt-auto package-btn"
+                 data-plan="Enterprise Pack"
+                 data-limit="60">Choose Enterprise</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFTER LOGIN EXCLUSIVE IMAGE SECTION -->
+  <section id="member-gallery" class="py-5 bg-white border-top d-none">
+    <div class="container">
+      <div class="alert alert-success d-flex flex-wrap align-items-center justify-content-between gap-2 animate__animated animate__fadeIn" role="alert">
+        <div>
+          <strong>Member Access Unlocked!</strong> Active Plan: <span class="badge bg-dark" id="activePlanBadge">-</span>
+        </div>
+        <span class="badge bg-success" id="galleryCountdown">Remaining: 00:00</span>
+      </div>
+
+      <div class="text-center my-4">
+        <h2 class="fw-bold">Exclusive Member Gallery</h2>
+        <p class="text-muted">Curated visual assets unlocked during your active session</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 animate__animated animate__zoomIn">
+          <div class="card border-0 shadow-sm overflow-hidden">
+            <img src="https://picsum.photos/seed/tech1/600/400" class="card-img-top" alt="Workspace">
+            <div class="card-body">
+              <h5 class="card-title">Creative Workspace</h5>
+              <p class="card-text text-muted small">Exclusive architectural workspace photography.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 animate__animated animate__zoomIn animate__delay-1s">
+          <div class="card border-0 shadow-sm overflow-hidden">
+            <img src="https://picsum.photos/seed/nature2/600/400" class="card-img-top" alt="Landscape">
+            <div class="card-body">
+              <h5 class="card-title">Minimalist Horizon</h5>
+              <p class="card-text text-muted small">High-resolution landscape collection for members.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 animate__animated animate__zoomIn animate__delay-2s">
+          <div class="card border-0 shadow-sm overflow-hidden">
+            <img src="https://picsum.photos/seed/abstract3/600/400" class="card-img-top" alt="Abstract">
+            <div class="card-body">
+              <h5 class="card-title">Digital Geometry</h5>
+              <p class="card-text text-muted small">3D abstract renders available for commercial use.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-4 mt-auto">
+    <div class="container">
+      <p class="mb-1 fw-bold">NOVAWEB</p>
+      <p class="text-secondary small mb-0">&copy; 2026 NovaWeb Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let countdownInterval = null;
+
+    function formatTime(totalSeconds) {
+      const safeSec = Math.max(0, Math.floor(totalSeconds));
+      const mins = String(Math.floor(safeSec / 60)).padStart(2, "0");
+      const secs = String(safeSec % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function startSessionTimer(user) {
+      clearInterval(countdownInterval);
+
+      const limitSeconds = Number(user.limitSeconds) || 30;
+      const loginAt = Number(user.loginAt) || Date.now();
+      const expiresAt = loginAt + limitSeconds * 1000;
+
+      const tick = () => {
+        const remainingSec = Math.ceil((expiresAt - Date.now()) / 1000);
+        if (remainingSec <= 0) {
+          clearInterval(countdownInterval);
+          logout("expired");
+          return;
+        }
+        const formatted = formatTime(remainingSec);
+        document.getElementById("sessionTimerBadge").textContent = `Time Left: ${formatted}`;
+        document.getElementById("galleryCountdown").textContent = `Remaining: ${formatted}`;
+      };
+
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    function bindBuyActionsForLoggedInUser(currentUser) {
+      document.querySelectorAll(".package-btn").forEach(btn => {
+        const planName = btn.dataset.plan;
+        const limitSec = Number(btn.dataset.limit) || 30;
+
+        btn.removeAttribute("href");
+        btn.style.cursor = "pointer";
+        btn.textContent = currentUser.packageName === planName
+          ? `Active (${planName}) — Re-buy (${limitSec}s)`
+          : `Buy ${planName} (${limitSec}s)`;
+
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const updatedUser = {
+            ...currentUser,
+            packageName: planName,
+            limitSeconds: limitSec,
+            loginAt: Date.now()
+          };
+          localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
+          document.getElementById("activePlanBadge").textContent = `${planName} (${limitSec}s)`;
+          startSessionTimer(updatedUser);
+          bindBuyActionsForLoggedInUser(updatedUser);
+          alert(`Purchased ${planName}! Your session timer is now set to ${limitSec} seconds.`);
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const logoutReason = sessionStorage.getItem("logoutReason");
+      if (logoutReason === "expired") {
+        const notice = document.getElementById("autoLogoutNotice");
+        notice.textContent = "Your package time limit ended. You have been automatically logged out.";
+        notice.classList.remove("d-none");
+        sessionStorage.removeItem("logoutReason");
+      }
+
+      const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (!currentUser) return;
+
+      const limitSeconds = Number(currentUser.limitSeconds) || 30;
+      const loginAt = Number(currentUser.loginAt) || Date.now();
+      const elapsedSec = Math.floor((Date.now() - loginAt) / 1000);
+
+      // If already expired while away, auto-logout immediately
+      if (elapsedSec >= limitSeconds) {
+        logout("expired");
+        return;
+      }
+
+      document.getElementById("authButtons").classList.add("d-none");
+      const userMenu = document.getElementById("userMenu");
+      userMenu.classList.remove("d-none");
+      userMenu.classList.add("d-flex");
+
+      const planName = currentUser.packageName || "Starter Pack";
+      document.getElementById("welcomeUser").textContent = `Hi, ${currentUser.name} (${planName})`;
+      document.getElementById("activePlanBadge").textContent = `${planName} (${limitSeconds}s)`;
+
+      document.getElementById("navGalleryLink").classList.remove("d-none");
+      document.getElementById("member-gallery").classList.remove("d-none");
+      document.getElementById("heroCta").classList.add("d-none");
+
+      bindBuyActionsForLoggedInUser(currentUser);
+      startSessionTimer(currentUser);
+    });
+
+    function logout(reason = "manual") {
+      clearInterval(countdownInterval);
+      localStorage.removeItem("loggedInUser");
+      if (reason === "expired") {
+        sessionStorage.setItem("logoutReason", "expired");
+      }
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

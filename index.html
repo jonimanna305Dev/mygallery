@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MyGallery</title>
+
+  <!-- Separate PWA Manifest -->
+  <link rel="manifest" href="./manifest.json" />
+  <!-- Tailwind CSS -->
+  <script src="js/tailwind.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <!-- Flowbite CSS & Animate.css & Boxicons -->
+  <link href="css/flowbite.css" rel="stylesheet" />
+  <link href="css/animate.css" rel="stylesheet"/>
+  <link href="boxicons/boxicons/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col select-none antialiased overflow-x-hidden transition-colors duration-200">
+
+  <!-- Sticky Top App Bar -->
+  <header id="appHeader" class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-3 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-emerald-500 flex items-center justify-center text-zinc-950 shadow-sm">
+          <i class="bx bxs-photo-album text-lg"></i>
+        </div>
+        <div>
+          <h1 id="brandTitleText" class="text-sm font-bold tracking-tight text-white leading-none">MyGallery</h1>
+          <p id="folderStatus" class="text-[10px] text-zinc-400 mt-0.5 truncate max-w-[140px] sm:max-w-xs">All image types</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Search Icon, Install, Open Folder, Settings -->
+      <div class="flex items-center gap-1.5">
+        <!-- Search Icon Button -->
+        <button
+          id="toggleSearchBtn"
+          type="button"
+          aria-label="Search"
+          class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 flex items-center justify-center transition"
+        >
+          <i class="bx bx-search text-base"></i>
+        </button>
+
+        
+
+        <!-- Settings Dropdown Trigger -->
+        <div class="relative">
+          <button
+            id="settingsDropdownBtn"
+            data-dropdown-toggle="settingsDropdownMenu"
+            data-dropdown-placement="bottom-end"
+            type="button"
+            aria-label="Settings"
+            class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 flex items-center justify-center transition"
+          >
+            <i class="bx bx-cog text-base"></i>
+          </button>
+
+          <!-- Settings Dropdown Menu: Open Folder + Theme Mode (Dark, Light, Auto) -->
+          <div id="settingsDropdownMenu" class="z-40 hidden bg-zinc-900 border border-zinc-700 divide-y divide-zinc-800 rounded-xl shadow-xl w-52">
+            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              Settings
+            </div>
+
+            <!-- Open Folder Action in Settings -->
+            <div class="py-1">
+              <button id="openFolderBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800 text-left">
+                <i class="bx bxs-folder-open text-emerald-500 text-base"></i>
+                <span>Open Folder</span>
+              </button>
+              <button id="installPwaBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800 text-left">
+                <i class="bx bxs-folder-open text-emerald-500 text-base"></i>
+                <span>Install</span>
+              </button>
+            </div>
+
+            <!-- Theme Mode Selector: Dark, Light, Auto -->
+            <div class="py-1.5 px-2">
+              <p class="px-1.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                Theme Mode
+              </p>
+              <div id="themeModeGroup" class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
+                <button
+                  type="button"
+                  data-theme-mode="dark"
+                  class="theme-mode-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-md text-[11px] font-semibold transition"
+                >
+                  <i class="bx bxs-moon text-sm mb-0.5"></i>
+                  <span>Dark</span>
+                </button>
+                <button
+                  type="button"
+                  data-theme-mode="light"
+                  class="theme-mode-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-md text-[11px] font-semibold transition"
+                >
+                  <i class="bx bxs-sun text-sm mb-0.5"></i>
+                  <span>Light</span>
+                </button>
+                <button
+                  type="button"
+                  data-theme-mode="auto"
+                  class="theme-mode-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-md text-[11px] font-semibold transition"
+                >
+                  <i class="bx bx-brightness-half text-sm mb-0.5"></i>
+                  <span>Auto</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Fallback Folder Input Supporting All Image Types -->
+        <input
+          id="folderInputFallback"
+          type="file"
+          webkitdirectory
+          directory
+          multiple
+          accept="image/*,.heic,.heif,.dng,.raw,.cr2,.cr3,.nef,.arw,.orf,.rw2,.pef,.sr2,.tif,.tiff,.jxl,.avif,.webp,.svg,.ico,.bmp,.wbmp,.apng"
+          class="hidden"
+        />
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar (Toggled via Search Icon) -->
+    <div id="searchBarContainer" class="hidden max-w-7xl mx-auto mt-2 animate__animated animate__fadeIn animate__faster">
+      <div class="relative flex items-center">
+        <i class="bx bx-search absolute left-3 text-zinc-400 text-sm pointer-events-none"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search photo, format, folder, path..."
+          class="w-full bg-zinc-900 border border-zinc-800 text-zinc-100 text-xs rounded-xl pl-9 pr-8 py-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder-zinc-500"
+        />
+        <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-2.5 text-zinc-400 hover:text-zinc-200">
+          <i class="bx bx-x-circle text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Flowbite-styled Navigation Tabs -->
+    <div class="max-w-7xl mx-auto mt-2.5 flex items-center justify-between gap-2">
+      <div id="navTabsContainer" class="grid grid-cols-2 w-full sm:w-72 p-1 bg-zinc-900 rounded-xl border border-zinc-800" role="tablist">
+        <button id="tabAllPictures" type="button" role="tab" aria-selected="true" class="flex items-center justify-center gap-1.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-zinc-950 transition">
+          <i class="bx bx-grid-alt text-sm"></i>
+          <span>All Pictures</span>
+          <span id="totalPhotoBadge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-zinc-950/20 font-bold">0</span>
+        </button>
+        <button id="tabAlbums" type="button" role="tab" aria-selected="false" class="flex items-center justify-center gap-1.5 py-1.5 text-xs font-semibold rounded-lg text-zinc-400 hover:text-white transition">
+          <i class="bx bx-folder text-sm"></i>
+          <span>Albums</span>
+          <span id="totalAlbumBadge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-zinc-800 text-zinc-300 font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="relative flex-1 max-w-7xl w-full mx-auto pb-20">
+
+    <!-- Empty / Initial Memory Access Prompt -->
+    <section id="emptyState" class="px-4 py-16 text-center animate__animated animate__fadeIn">
+      <div id="emptyIconBox" class="w-16 h-16 mx-auto rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-emerald-400 mb-4 shadow-sm">
+        <i class="bx bxs-memory-card text-3xl"></i>
+      </div>
+      <h2 id="emptyHeading" class="text-base font-bold text-white">Access Your Device Gallery Folder</h2>
+      <p id="emptyDesc" class="text-xs text-zinc-400 max-w-md mx-auto mt-1.5 leading-relaxed">
+        Supports all image formats—<span class="font-medium">JPG, PNG, WEBP, GIF, AVIF, HEIC, SVG, BMP, TIFF, RAW/DNG</span>—directly from your device folders with zero uploads.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <button id="settingsOpenFolderBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition shadow-md">
+          <i class="bx bxs-folder-plus text-base"></i>
+          <span>Select Memory Folder</span>
+        </button>
+        <button id="loadDemoBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-semibold transition">
+          <i class="bx bx-images text-base"></i>
+          <span>Load Sample Photos</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: ALL PICTURES (Day/Date groups + 5 per line on mobile) -->
+    <section id="allPicturesView" class="hidden animate__animated animate__fadeIn">
+      <!-- Top Action Bar: Album Info (if in album) + Show All + 3-Dot Sort Menu -->
+      <div id="picturesActionBar" class="sticky top-[104px] z-20 flex items-center justify-between gap-2 px-3 py-2 bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="backToAllBtn" type="button" class="hidden p-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 shrink-0">
+            <i class="bx bx-arrow-back text-base"></i>
+          </button>
+          <div class="min-w-0">
+            <p id="activeContextTitle" class="text-xs font-bold text-white truncate">All Pictures</p>
+            <p id="activeContextSubtitle" class="text-[10px] text-zinc-400 truncate">Sorted by Date</p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Show All + 3-Dot Sort Dropdown -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="showAllBtn" type="button" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-400 transition">
+            Show All
+          </button>
+
+          <!-- 3-Dot Button (Right of Show All) -->
+          <div class="relative">
+            <button
+              id="sortDropdownBtn"
+              data-dropdown-toggle="sortDropdownMenu"
+              data-dropdown-placement="bottom-end"
+              type="button"
+              aria-label="Sort options"
+              class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center transition"
+            >
+              <i class="bx bx-dots-vertical-rounded text-base"></i>
+            </button>
+
+            <!-- Flowbite Dropdown Menu: Sort by Name, Path, Size, Date -->
+            <div id="sortDropdownMenu" class="z-40 hidden bg-zinc-900 border border-zinc-700 divide-y divide-zinc-800 rounded-xl shadow-xl w-44">
+              <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                Sort By
+              </div>
+              <ul class="py-1 text-xs text-zinc-200" aria-labelledby="sortDropdownBtn">
+                <li>
+                  <button type="button" data-sort-by="date" class="sort-option w-full flex items-center justify-between px-3 py-2 hover:bg-zinc-800 text-left">
+                    <span class="inline-flex items-center gap-2"><i class="bx bx-calendar text-emerald-400 text-sm"></i>Date</span>
+                    <i id="sortCheck-date" class="bx bx-check text-emerald-400 text-base"></i>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-sort-by="name" class="sort-option w-full flex items-center justify-between px-3 py-2 hover:bg-zinc-800 text-left">
+                    <span class="inline-flex items-center gap-2"><i class="bx bx-font text-emerald-400 text-sm"></i>Name</span>
+                    <i id="sortCheck-name" class="bx bx-check text-emerald-400 text-base hidden"></i>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-sort-by="path" class="sort-option w-full flex items-center justify-between px-3 py-2 hover:bg-zinc-800 text-left">
+                    <span class="inline-flex items-center gap-2"><i class="bx bx-folder-open text-emerald-400 text-sm"></i>Path</span>
+                    <i id="sortCheck-path" class="bx bx-check text-emerald-400 text-base hidden"></i>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-sort-by="size" class="sort-option w-full flex items-center justify-between px-3 py-2 hover:bg-zinc-800 text-left">
+                    <span class="inline-flex items-center gap-2"><i class="bx bx-data text-emerald-400 text-sm"></i>Size</span>
+                    <i id="sortCheck-size" class="bx bx-check text-emerald-400 text-base hidden"></i>
+                  </button>
+                </li>
+              </ul>
+              <div class="py-1">
+                <button id="toggleSortDirBtn" type="button" class="w-full flex items-center justify-between px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-800">
+                  <span class="inline-flex items-center gap-2"><i class="bx bx-sort-alt-2 text-emerald-400 text-sm"></i>Order</span>
+                  <span id="sortDirLabel" class="text-[11px] font-semibold text-emerald-400">Desc</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day/Date Grouped Sections Container -->
+      <div id="picturesTimelineContainer"></div>
+    </section>
+
+    <!-- VIEW 2: ALBUMS (Mobile: 3 cards in 1 line) -->
+    <section id="albumsView" class="hidden px-2.5 pt-3 animate__animated animate__fadeIn">
+      <!-- 3 Columns on Mobile (grid-cols-3) -->
+      <div id="albumsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Lightbox Modal (Full-width auto-height image, no arrow buttons) -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-black/95 flex-col justify-between animate__animated animate__fadeIn animate__faster">
+    <!-- Lightbox Header -->
+    <div id="lightboxHeader" class="relative z-20 flex items-center justify-between px-3 py-3 bg-gradient-to-b from-black/90 to-transparent">
+      <div class="min-w-0 pr-2">
+        <p id="lightboxTitle" class="text-xs font-semibold text-white truncate">photo.jpg</p>
+        <p id="lightboxMeta" class="text-[11px] text-zinc-400 truncate">Album • 1 / 10</p>
+      </div>
+      <div class="relative z-30 flex items-center gap-1.5 shrink-0">
+        <button id="lightboxFavBtn" type="button" aria-label="Favorite" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-rose-500 active:scale-95 transition cursor-pointer">
+          <i id="lightboxFavIcon" class="bx bx-heart text-lg pointer-events-none"></i>
+        </button>
+        <button id="lightboxCloseBtn" type="button" aria-label="Close preview" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white hover:bg-zinc-800 active:scale-95 transition cursor-pointer">
+          <i class="bx bx-x text-xl pointer-events-none"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lightbox Image Stage: Full Width, Auto Height -->
+    <div id="lightboxStage" class="relative z-10 flex-1 w-full flex items-center justify-center overflow-y-auto">
+      <img id="lightboxImg" src="" alt="Preview" class="w-full h-auto max-h-full object-contain animate__animated animate__fadeIn animate__faster" />
+
+      <div id="lightboxFallbackBadge" class="hidden flex-col items-center justify-center p-6 rounded-2xl bg-zinc-900 border border-zinc-800 text-center max-w-xs mx-4">
+        <i class="bx bxs-file-image text-4xl text-emerald-400 mb-2"></i>
+        <p id="lightboxExtLabel" class="text-sm font-bold text-white uppercase">IMAGE</p>
+        <p class="text-[11px] text-zinc-400 mt-1">File detected in memory folder; this browser cannot decode this format directly in preview.</p>
+      </div>
+    </div>
+
+    <!-- Lightbox Bottom Bar -->
+    <div class="relative z-20 px-4 py-3 text-center text-[11px] text-zinc-400 bg-gradient-to-t from-black/90 to-transparent truncate">
+      <span id="lightboxPath"></span> • <span id="lightboxSize">0 KB</span>
+    </div>
+  </div>
+
+  <!-- Flowbite JS -->
+  <script src="js/flowbite.js"></script>
+  <!-- App Logic -->
+  <script src="js/script.js"></script>
+</body>
+</html>

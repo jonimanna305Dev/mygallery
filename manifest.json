@@ -1,0 +1,24 @@
+{
+  "name": "PixelVault Gallery",
+  "short_name": "Gallery",
+  "description": "Mobile-first PWA Photo Gallery with local folder access",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2310b981'/%3E%3Cpath d='M48 132l32-40 24 28 16-20 24 32H48z' fill='%2309090b'/%3E%3Ccircle cx='72' cy='72' r='14' fill='%2309090b'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2310b981'/%3E%3Cpath d='M128 352l86-108 64 76 42-54 64 86H128z' fill='%2309090b'/%3E%3Ccircle cx='192' cy='192' r='36' fill='%2309090b'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
