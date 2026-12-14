@@ -8,7 +8,7 @@ const STATIC_ASSETS = [
   './js/flowbite.js',
   './js/script.js',
   './js/tailwind.js',
-  './boxicons/css/boxicons.min.css'
+  './boxicons/boxicons/css/boxicons.min.css'
 ];
 
 self.addEventListener('install', (event) => {

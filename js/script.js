@@ -1,5 +1,5 @@
 // 1. Register Service Worker (supports ./js/sw.js or ./sw.js)
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
   window.addEventListener('load', () => {
     const swPath = './js/sw.js';
     navigator.serviceWorker.register(swPath, { scope: './' }).catch(() => {
@@ -243,21 +243,37 @@ systemThemeQuery.addEventListener('change', () => {
   }
 });
 
-// 3. PWA Install Prompt Handler (Auto-hide when installed or running as standalone app)
+// 3. PWA Install Prompt Handler (Consistent across file://, GitHub Pages, and Live Server)
 let deferredPrompt = null;
 const installPwaBtn = document.getElementById('installPwaBtn');
+const INSTALLED_FLAG_KEY = 'pv_app_installed';
 
-function isAppAlreadyInstalled() {
+function isStandaloneMode() {
   return (
     window.matchMedia('(display-mode: standalone)').matches ||
     window.matchMedia('(display-mode: fullscreen)').matches ||
+    window.matchMedia('(display-mode: minimal-ui)').matches ||
     window.navigator.standalone === true
   );
 }
 
+function isAppAlreadyInstalled() {
+  if (isStandaloneMode()) {
+    try {
+      localStorage.setItem(INSTALLED_FLAG_KEY, 'true');
+    } catch (_) {}
+    return true;
+  }
+  try {
+    return localStorage.getItem(INSTALLED_FLAG_KEY) === 'true';
+  } catch (_) {
+    return false;
+  }
+}
+
 function syncInstallButtonVisibility() {
   if (!installPwaBtn) return;
-  if (isAppAlreadyInstalled() || !deferredPrompt) {
+  if (isAppAlreadyInstalled()) {
     installPwaBtn.classList.add('hidden');
   } else {
     installPwaBtn.classList.remove('hidden');
@@ -267,31 +283,49 @@ function syncInstallButtonVisibility() {
 syncInstallButtonVisibility();
 
 window.matchMedia('(display-mode: standalone)').addEventListener('change', syncInstallButtonVisibility);
+window.matchMedia('(display-mode: fullscreen)').addEventListener('change', syncInstallButtonVisibility);
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
-  if (isAppAlreadyInstalled()) {
+  if (isStandaloneMode()) {
     deferredPrompt = null;
     syncInstallButtonVisibility();
     return;
   }
+  try {
+    localStorage.removeItem(INSTALLED_FLAG_KEY);
+  } catch (_) {}
   deferredPrompt = e;
   syncInstallButtonVisibility();
 });
 
 window.addEventListener('appinstalled', () => {
+  try {
+    localStorage.setItem(INSTALLED_FLAG_KEY, 'true');
+  } catch (_) {}
   deferredPrompt = null;
   syncInstallButtonVisibility();
 });
 
 if (installPwaBtn) {
   installPwaBtn.addEventListener('click', async () => {
-    if (!deferredPrompt || isAppAlreadyInstalled()) {
+    if (isAppAlreadyInstalled()) {
       syncInstallButtonVisibility();
       return;
     }
+    if (!deferredPrompt) {
+      if (folderStatus) {
+        folderStatus.textContent = 'Use browser menu (⋮) -> Install / Add to Home Screen';
+      }
+      return;
+    }
     deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
+    const choiceResult = await deferredPrompt.userChoice;
+    if (choiceResult && choiceResult.outcome === 'accepted') {
+      try {
+        localStorage.setItem(INSTALLED_FLAG_KEY, 'true');
+      } catch (_) {}
+    }
     deferredPrompt = null;
     syncInstallButtonVisibility();
   });
